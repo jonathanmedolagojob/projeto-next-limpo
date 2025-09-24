@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expavi - Engenharia e Pavimentação de Alta Performance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#FFB800',
+                            secondary: '#FFD700',
+                            dark: '#1a1a1a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilo para a animação de scroll dos logos */
+        .animate-scroll {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Estilos para a animação de fade-in ao rolar a página */
+        .fade-in-start {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-end {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Header -->
+    <header class="py-4 px-6 sticky top-0 z-50 bg-white/80 backdrop-blur-lg shadow-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold text-gray-900">
+                Expavi<span class="text-amber-500">.</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gray-600">
+                <a href="#diferenciais" class="hover:text-amber-500 transition-colors">Diferenciais</a>
+                <a href="#quem-somos" class="hover:text-amber-500 transition-colors">Quem Somos</a>
+                <a href="#servicos" class="hover:text-amber-500 transition-colors">Serviços</a>
+                <a href="#cases-de-sucesso" class="hover:text-amber-500 transition-colors">Cases</a>
+            </nav>
+            <div class="hidden md:flex items-center space-x-4">
+                 <div class="text-xs text-right hidden xl:block">
+                    <p class="font-semibold">(11) 2362-6201</p>
+                    <p class="text-gray-500">(11) 94005-9620</p>
+                 </div>
+                <a href="#contato" class="bg-amber-500 text-white font-bold py-2 px-5 rounded-lg hover:bg-amber-600 transition-all text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                    Solicitar Orçamento
+                </a>
+            </div>
+             <button id="mobile-menu-button" class="lg:hidden p-2 rounded-md text-gray-700 hover:bg-gray-200 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden mt-4 px-6 pb-4">
+            <nav class="flex flex-col space-y-4 text-center">
+                <a href="#diferenciais" class="py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Diferenciais</a>
+                <a href="#quem-somos" class="py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Quem Somos</a>
+                <a href="#servicos" class="py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Serviços</a>
+                <a href="#cases-de-sucesso" class="py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Cases</a>
+                <a href="#contato" class="mt-4 bg-amber-500 text-white font-bold py-3 px-5 rounded-lg hover:bg-amber-600 transition-all text-sm shadow-md">
+                    Solicitar Orçamento
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative text-white">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://expavi.com.br/wp-content/uploads/2024/07/fullbanner.webp');"></div>
+            <div class="absolute inset-0 bg-gray-900/70 backdrop-brightness-75"></div>
+            <div class="container mx-auto px-6 py-32 md:py-48 text-center relative z-10">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                        Engenharia de Ponta para Pavimentação de Alta Performance
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-10">
+                        Soluções completas em terraplenagem, pavimentação asfáltica e infraestrutura que garantem durabilidade, segurança e o melhor custo-benefício para sua obra.
+                    </p>
+                    <a href="#contato" class="bg-gradient-to-r from-amber-400 to-amber-600 text-white font-bold py-4 px-10 rounded-lg text-lg inline-block shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                        Fale com um Especialista
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diferenciais -->
+        <section id="diferenciais" class="py-24 md:py-32 bg-white">
+            <div class="container mx-auto px-6 animated-section">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">A Diferença Entre o Comum e a <span class="text-amber-500">Excelência</span></h2>
+                    <p class="text-lg text-gray-600">
+                        Há mais de 10 anos, a Expavi prova que a verdadeira economia vem da qualidade que dura. Veja por que nossa engenharia de precisão é o melhor investimento para seu projeto.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                    <!-- Coluna do Improviso -->
+                    <div class="border border-red-200 bg-red-50 p-8 rounded-xl">
+                        <div class="flex items-center mb-4">
+                             <div class="bg-red-100 p-2 rounded-full mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" /></svg>
+                             </div>
+                            <h3 class="text-xl font-bold text-red-800">Abordagem Comum: O Custo do Improviso</h3>
+                        </div>
+                         <p class="text-red-700 mb-6">Projetos sem planejamento adequado resultam em falhas previsíveis e custos ocultos.</p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-red-500 font-bold mr-3 mt-1">×</span><span><strong>Problemas Estruturais:</strong> Fissuras e buracos aparecem em pouco tempo.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 font-bold mr-3 mt-1">×</span><span><strong>Custos Extras:</strong> Gastos contínuos com reparos e manutenção.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 font-bold mr-3 mt-1">×</span><span><strong>Atrasos e Transtornos:</strong> Cronogramas não cumpridos que paralisam sua operação.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 font-bold mr-3 mt-1">×</span><span><strong>Desvalorização:</strong> Um serviço mal executado compromete o valor do seu patrimônio.</span></li>
+                        </ul>
+                    </div>
+                    <!-- Coluna da Engenharia -->
+                    <div class="border border-gray-200 bg-white p-8 rounded-xl shadow-lg">
+                         <div class="flex items-center mb-4">
+                             <div class="bg-green-100 p-2 rounded-full mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                             </div>
+                            <h3 class="text-xl font-bold text-gray-900">Nossa Solução: Engenharia de Ponta</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Nossa metodologia se baseia na precisão técnica para garantir obras seguras e de longevidade superior.</p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-green-500 font-bold mr-3 mt-1">✓</span><span><strong>Planejamento Detalhado:</strong> Análise de solo e projeto técnico para uma base perfeita.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 font-bold mr-3 mt-1">✓</span><span><strong>Materiais de Alta Performance:</strong> Insumos que resistem ao tempo e ao tráfego intenso.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 font-bold mr-3 mt-1">✓</span><span><strong>Tecnologia e Equipamentos:</strong> Frota moderna para compactação ideal e acabamento superior.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 font-bold mr-3 mt-1">✓</span><span><strong>Durabilidade e Valorização:</strong> Um investimento que se paga pela qualidade e longevidade.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Quem Somos -->
+        <section id="quem-somos" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center animated-section">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6">Mais de uma Década de <span class="text-amber-500">Confiança e Qualidade</span></h2>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        A EXPAVI® atua há mais de 10 anos no mercado, executando os mais variados serviços de pavimentação, terraplenagem e infraestrutura. Como uma empresa 100% nacional, nosso foco é a eficiência, o atendimento personalizado e a qualidade superior em cada detalhe.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Nossa equipe é formada por profissionais altamente qualificados, que operam sob um rígido controle técnico para entregar obras com máxima durabilidade e segurança. Garantimos a confiança e a satisfação que seu projeto merece, seja ele de pequeno, médio ou grande porte.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="font-bold text-gray-900 text-lg mb-2">Funcionários Qualificados</h3>
+                        <p class="text-sm text-gray-500">Equipe técnica experiente e em constante treinamento.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="font-bold text-gray-900 text-lg mb-2">Rígido Controle Técnico</h3>
+                        <p class="text-sm text-gray-500">Seguimos as normas mais exigentes da engenharia.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="font-bold text-gray-900 text-lg mb-2">Todos os Portes de Obras</h3>
+                        <p class="text-sm text-gray-500">De pequenos reparos a grandes projetos de infraestrutura.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="font-bold text-gray-900 text-lg mb-2">Satisfação Garantida</h3>
+                        <p class="text-sm text-gray-500">Nosso compromisso é com o sucesso do seu projeto.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Nossos Serviços -->
+        <section id="servicos" class="py-24 md:py-32 bg-white">
+            <div class="container mx-auto px-6 animated-section">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-16">Nossas Soluções Completas</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Serviço 1 -->
+                    <div class="bg-gray-50 border border-gray-200 p-8 rounded-lg flex flex-col hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Pavimentação Asfáltica</h3>
+                        <p class="text-amber-600 text-sm font-semibold mb-4">Vias e Acessos</p>
+                        <p class="text-gray-600 mb-6 flex-grow">Executamos pavimentação asfáltica com garantia de qualidade e segurança para as vias da sua empresa, loteamento ou condomínio.</p>
+                        <a href="#contato" class="w-full text-center mt-auto bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-5 rounded-lg transition-colors">Saiba Mais</a>
+                    </div>
+                    <!-- Serviço 2 -->
+                    <div class="bg-gray-50 border border-gray-200 p-8 rounded-lg flex flex-col hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Terraplenagem</h3>
+                        <p class="text-amber-600 text-sm font-semibold mb-4">Preparo de Terrenos</p>
+                        <p class="text-gray-600 mb-6 flex-grow">Regularizamos e aplainamos seu terreno com as melhores máquinas e ferramentas, preparando a base ideal para sua construção.</p>
+                        <a href="#contato" class="w-full text-center mt-auto bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-5 rounded-lg transition-colors">Saiba Mais</a>
+                    </div>
+                    <!-- Serviço 3 -->
+                    <div class="bg-gray-50 border border-gray-200 p-8 rounded-lg flex flex-col hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Obras de Infraestrutura</h3>
+                        <p class="text-amber-600 text-sm font-semibold mb-4">Soluções Adicionais</p>
+                        <p class="text-gray-600 mb-6 flex-grow">Realizamos serviços de assentamento de guias e sarjetas, recapeamento, pisos de concreto, paisagismo e muito mais.</p>
+                        <a href="#contato" class="w-full text-center mt-auto bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-5 rounded-lg transition-colors">Saiba Mais</a>
+                    </div>
+                    <!-- Serviço 4 -->
+                    <div class="bg-gray-50 border border-gray-200 p-8 rounded-lg flex flex-col hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Locação de Máquinas</h3>
+                        <p class="text-amber-600 text-sm font-semibold mb-4">Equipamentos para Sua Obra</p>
+                        <p class="text-gray-600 mb-6 flex-grow">Disponibilizamos diversos modelos de máquinas para sua obra. Entre em contato e consulte nossos preços e condições.</p>
+                        <a href="#contato" class="w-full text-center mt-auto bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-5 rounded-lg transition-colors">Saiba Mais</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cases de Sucesso -->
+        <section id="cases-de-sucesso" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6 animated-section">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Projetos de Sucesso</h2>
+                    <p class="text-lg text-gray-600 mb-16">
+                        Conheça algumas obras que demonstram nosso compromisso com a excelência. Estamos convictos de que superaremos suas expectativas, assim como superamos as de nossos clientes.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Case 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md border border-gray-200 flex flex-col">
+                       <img src="https://placehold.co/400x250/e2e8f0/334155?text=Azul+Seguros" alt="Obra realizada para Azul Seguros" class="w-full h-48 object-cover">
+                       <div class="p-6 flex-grow flex flex-col">
+                           <h3 class="text-xl font-bold text-gray-900 mb-2">Azul Seguros</h3>
+                           <div class="text-gray-600 text-sm space-y-2 mt-auto border-t pt-4">
+                               <p><strong>Serviço:</strong> 1.600m² de Pavimentação asfáltica</p>
+                               <p><strong>Realização:</strong> ®EXPAVI</p>
+                           </div>
+                       </div>
+                    </div>
+                     <!-- Case 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md border border-gray-200 flex flex-col">
+                       <img src="https://placehold.co/400x250/e2e8f0/334155?text=Rosseti" alt="Obra realizada para Rosseti Equipamentos" class="w-full h-48 object-cover">
+                       <div class="p-6 flex-grow flex flex-col">
+                           <h3 class="text-xl font-bold text-gray-900 mb-2">Rosseti Equipamentos</h3>
+                           <div class="text-gray-600 text-sm space-y-2 mt-auto border-t pt-4">
+                               <p><strong>Serviço:</strong> 1.600m² de Pavimentação asfáltica</p>
+                               <p><strong>Realização:</strong> ®EXPAVI</p>
+                           </div>
+                       </div>
+                    </div>
+                     <!-- Case 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md border border-gray-200 flex flex-col">
+                       <img src="https://placehold.co/400x250/e2e8f0/334155?text=Porto+Seguro" alt="Obra realizada para Porto Seguro" class="w-full h-48 object-cover">
+                       <div class="p-6 flex-grow flex flex-col">
+                           <h3 class="text-xl font-bold text-gray-900 mb-2">Porto Seguro</h3>
+                           <div class="text-gray-600 text-sm space-y-2 mt-auto border-t pt-4">
+                               <p><strong>Serviço:</strong> 1.600m² de Pavimentação asfáltica</p>
+                               <p><strong>Realização:</strong> ®EXPAVI</p>
+                           </div>
+                       </div>
+                    </div>
+                     <!-- Case 4 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md border border-gray-200 flex flex-col">
+                       <img src="https://placehold.co/400x250/e2e8f0/334155?text=Posto+Shell" alt="Obra realizada para Posto Shell" class="w-full h-48 object-cover">
+                       <div class="p-6 flex-grow flex flex-col">
+                           <h3 class="text-xl font-bold text-gray-900 mb-2">Posto Shell</h3>
+                           <div class="text-gray-600 text-sm space-y-2 mt-auto border-t pt-4">
+                               <p><strong>Serviço:</strong> 1.000m² de Pavimentação asfáltica</p>
+                               <p><strong>Realização:</strong> ®EXPAVI</p>
+                           </div>
+                       </div>
+                    </div>
+                     <!-- Case 5 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md border border-gray-200 flex flex-col">
+                       <img src="https://placehold.co/400x250/e2e8f0/334155?text=Estapar" alt="Obra realizada para Estapar" class="w-full h-48 object-cover">
+                       <div class="p-6 flex-grow flex flex-col">
+                           <h3 class="text-xl font-bold text-gray-900 mb-2">Estapar Estacionamento</h3>
+                           <div class="text-gray-600 text-sm space-y-2 mt-auto border-t pt-4">
+                               <p><strong>Serviço:</strong> 500m² de Pavimentação asfáltica</p>
+                               <p><strong>Realização:</strong> ®EXPAVI</p>
+                           </div>
+                       </div>
+                    </div>
+                     <!-- Case 6 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md border border-gray-200 flex flex-col">
+                       <img src="https://placehold.co/400x250/e2e8f0/334155?text=CCL+Paulista" alt="Obra realizada para CCL Paulista" class="w-full h-48 object-cover">
+                       <div class="p-6 flex-grow flex flex-col">
+                           <h3 class="text-xl font-bold text-gray-900 mb-2">CCL Paulista</h3>
+                           <div class="text-gray-600 text-sm space-y-2 mt-auto border-t pt-4">
+                               <p><strong>Serviço:</strong> 300m² de Pavimentação asfáltica</p>
+                               <p><strong>Realização:</strong> ®EXPAVI</p>
+                           </div>
+                       </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Intermediário -->
+        <section id="cta-intermediario" class="py-24 bg-gray-100 border-y border-gray-200">
+            <div class="container mx-auto px-6 text-center animated-section">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Pronto para Elevar o Padrão da Sua Obra?</h2>
+                    <p class="text-lg text-gray-600 mb-10">
+                        Trabalhamos com pavimentação asfáltica, piso de concreto, terraplenagem, e muito mais, seguindo rigorosos padrões de qualidade que garantem tranquilidade e segurança do início ao fim.
+                    </p>
+                    <a href="#contato" class="bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold py-4 px-10 rounded-lg text-lg inline-block shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                        Solicite um Orçamento Gratuito
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Depoimento -->
+        <section id="depoimento" class="py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-3xl text-center animated-section">
+                <svg class="w-12 h-12 mx-auto mb-6 text-gray-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 18 14">
+                    <path d="M6 0H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4v1a3 3 0 0 1-3 3H2a1 1 0 0 0 0 2h1a5.006 5.006 0 0 0 5-5V2a2 2 0 0 0-2-2Zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4v1a3 3 0 0 1-3 3h-1a1 1 0 0 0 0 2h1a5.006 5.006 0 0 0 5-5V2a2 2 0 0 0-2-2Z"/>
+                </svg>
+                <blockquote class="text-xl md:text-2xl italic font-medium text-gray-800 leading-relaxed">
+                    "A Expavi superou nossas expectativas. A qualidade do asfalto e o cumprimento rigoroso do prazo foram essenciais para o sucesso do nosso loteamento."
+                </blockquote>
+                <cite class="block mt-6 text-base not-italic text-gray-500 font-semibold">
+                    - Diretor de Engenharia, Construtora Renova
+                </cite>
+            </div>
+        </section>
+
+        <!-- Clientes -->
+        <section id="clientes" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6 text-center animated-section">
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-4">Quem Confia em Nosso Trabalho</h2>
+                <p class="text-lg text-gray-600 mb-16 max-w-3xl mx-auto">Grandes empresas já escolheram a Expavi para garantir a qualidade e durabilidade de suas obras.</p>
+                <div class="w-full overflow-hidden relative [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+                    <div class="animate-scroll">
+                        <!-- Logos Originais -->
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Azul+Seguros" class="h-12" alt="Logo Azul Seguros"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Porto+Seguro" class="h-12" alt="Logo Porto Seguro"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Rosseti" class="h-12" alt="Logo Rosseti"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Shell" class="h-12" alt="Logo Shell"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Estapar" class="h-12" alt="Logo Estapar"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=CCL+Paulista" class="h-12" alt="Logo CCL Paulista"></div>
+
+                        <!-- Logos Duplicados -->
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Azul+Seguros" class="h-12" alt="Logo Azul Seguros"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Porto+Seguro" class="h-12" alt="Logo Porto Seguro"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Rosseti" class="h-12" alt="Logo Rosseti"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Shell" class="h-12" alt="Logo Shell"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=Estapar" class="h-12" alt="Logo Estapar"></div>
+                        <div class="flex items-center justify-center flex-shrink-0 mx-10"><img src="https://placehold.co/200x100/334155/cbd5e1?text=CCL+Paulista" class="h-12" alt="Logo CCL Paulista"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="py-24 md:py-32 bg-white">
+            <div class="container mx-auto px-6 animated-section">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6">Pronto para Iniciar Sua Obra com Qualidade Superior?</h2>
+                    <p class="text-lg text-gray-600 mb-12">
+                        Preencha o formulário abaixo para agendar uma conversa com nossa equipe de engenharia. Descubra como a Expavi pode garantir a durabilidade e o sucesso do seu projeto.
+                    </p>
+                </div>
+                
+                <div class="max-w-3xl mx-auto">
+                    <div class="bg-white p-8 md:p-10 rounded-lg shadow-xl border border-gray-200">
+                        <form action="#" method="POST">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="nome" class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                                    <input type="text" name="nome" id="nome" required class="w-full bg-gray-100 border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500 transition focus:bg-white">
+                                </div>
+                                <div>
+                                    <label for="telefone" class="block text-sm font-medium text-gray-700 mb-2">Telefone / WhatsApp</label>
+                                    <input type="tel" name="telefone" id="telefone" required class="w-full bg-gray-100 border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500 transition focus:bg-white">
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-mail</label>
+                                <input type="email" name="email" id="email" required class="w-full bg-gray-100 border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500 transition focus:bg-white">
+                            </div>
+                            <div class="mb-6">
+                                <label for="servico" class="block text-sm font-medium text-gray-700 mb-2">Tipo de Serviço Desejado</label>
+                                <select id="servico" name="servico" required class="w-full bg-gray-100 border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500 transition focus:bg-white">
+                                    <option>Selecione um serviço</option>
+                                    <option value="pavimentacao">Pavimentação Asfáltica</option>
+                                    <option value="terraplenagem">Terraplenagem</option>
+                                    <option value="locacao">Locação de Máquinas</option>
+                                    <option value="outros">Outros Serviços</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-2">Mensagem</label>
+                                <textarea id="mensagem" name="mensagem" rows="4" class="w-full bg-gray-100 border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500 transition focus:bg-white" placeholder="Descreva brevemente sua necessidade..."></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold py-4 px-10 rounded-lg text-lg hover:from-amber-600 hover:to-amber-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1">
+                                    Enviar Solicitação
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="container mx-auto py-12 px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8 text-sm">
+                <!-- Coluna 1: Logo e Descrição -->
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white mb-4">Expavi<span class="text-amber-500">.</span></h2>
+                    <p class="text-gray-400">Engenharia e Pavimentação de Alta Performance para obras de todos os portes.</p>
+                </div>
+                <!-- Coluna 2: Contato -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Contato</h3>
+                    <p class="mb-2"><strong>Telefone:</strong> (11) 2362-6201</p>
+                    <p><strong>WhatsApp:</strong> (11) 94005-9620</p>
+                </div>
+                <!-- Coluna 3: Endereço -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Localização</h3>
+                    <p>Rua Doutor Suzano Brandão, 628</p>
+                    <p>Vila Aricanduva - São Paulo/SP</p>
+                    <p>CEP: 03.502-000</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-xs text-gray-500">
+                <p>&copy; 2024 Expavi Pavimentação. Todos os direitos reservados.</p>
+                <p class="mt-1">CNPJ: 22.121.331/0001-12</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Lógica do Menu Mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Efeito de fade-in ao rolar
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-end');
+                    entry.target.classList.remove('fade-in-start');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animated-section').forEach(el => {
+            el.classList.add('fade-in-start');
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
+
